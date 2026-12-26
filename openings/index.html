@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LARIAT</title>
+    <link rel="canonical" href="https://lariat.systems/openings/">
+    <meta name="description" content="Open positions at lariat.systems">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="lariat.systems">
+    <meta property="og:title" content="Open positions">
+    <meta property="og:description" content="Open positions at lariat.systems">
+    <meta property="og:url" content="https://lariat.systems/openings/">
+    <meta property="og:image" content="https://lariat.systems/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="lariat.systems">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Open positions">
+    <meta name="twitter:description" content="Open positions at lariat.systems">
+    <meta name="twitter:image" content="https://lariat.systems/og-card.jpg">
+    <meta name="twitter:image:alt" content="lariat.systems">
+
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+    <style>
+        @font-face {
+            font-family: "VCR OSD Mono";
+            src: url("/VCR_OSD_MONO_1.001.woff2") format("woff2"),
+                 url("/VCR_OSD_MONO_1.001.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            margin: 0;
+            font-family: "VCR OSD Mono", "SF Mono", "Menlo", "Consolas", monospace;
+        }
+
+        main {
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 12vh 1.5rem;
+            opacity: 0;
+            animation: pageLoadFade 2s ease-in-out forwards;
+        }
+
+        .listing {
+            width: fit-content;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        h1 {
+            margin: 0 0 2.5em;
+            font-size: 0.8rem;
+            font-weight: normal;
+            letter-spacing: 0.15em;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: clamp(0.85rem, 3.6vw, 1.05rem);
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+        }
+
+        li {
+            margin: 0 0 0.9em;
+            /* Wrapped lines hang under the first word */
+            padding-left: 2ch;
+            text-indent: -2ch;
+            overflow-wrap: break-word;
+        }
+
+        @keyframes pageLoadFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            main {
+                opacity: 1;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="listing">
+            <h1>OPEN POSITIONS</h1>
+            <ul id="positions"></ul>
+            <noscript>
+                <ul>
+                    <li>Accounts Payable</li>
+                    <li>Talent Acquisition</li>
+                    <li>Information Security</li>
+                    <li>Supply Chain</li>
+                    <li>Customer Success</li>
+                    <li>Corporate Strategy</li>
+                </ul>
+            </noscript>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var a = [
+                "Finance", "Accounting", "Accounts Payable", "Accounts Receivable",
+                "Payroll", "Treasury", "Tax", "Internal Audit", "Legal", "Compliance",
+                "Risk Management", "Procurement", "Facilities", "Real Estate",
+                "Human Resources", "Talent Acquisition", "Compensation & Benefits",
+                "Learning & Development", "Employee Relations",
+                "Diversity, Equity & Inclusion", "Sales", "Business Development",
+                "Account Management", "Marketing", "Brand", "Advertising",
+                "Market Research", "E-Commerce", "Public Relations",
+                "Internal Communications", "Investor Relations", "Government Affairs",
+                "Corporate Social Responsibility", "Research & Development",
+                "Product Management", "Engineering", "Design", "Quality Assurance",
+                "Information Technology", "Information Security", "Data & Analytics",
+                "Operations", "Manufacturing", "Supply Chain", "Logistics",
+                "Warehousing & Distribution", "Inventory Control",
+                "Environmental Health & Safety", "Corporate Security",
+                "Customer Service", "Customer Success", "Technical Support",
+                "Returns & Claims", "Corporate Strategy", "Mergers & Acquisitions",
+                "Project Management Office", "Business Intelligence"
+            ];
+            var b = [
+                "Bioweapons", "Thermoplastics", "Trepanation", "Human Sacrifice",
+                "Ballistics", "Blood Sport", "Post-human Resources",
+                "Customer Neutralization", "Threat Management", "Secretkeeping",
+                "Murders & Executions", "Internal Bleeding", "Talent Extraction",
+                "Involuntary Benefits", "Pain Management (Outbound)", "Containment",
+                "Compliance (Physical)", "Memory Retention", "Sublevel Facilities",
+                "Incident Prevention", "Remains", "Legal 2", "Ritual Logistics",
+                "Curse Administration", "Tithes & Offerings", "Entity Relations",
+                "Vivisection", "Prophecy & Forecasting", "Meat Futures",
+                "Organ Development", "Applied Screaming", "Surgery", "Teeth",
+                "Knifeplay", "Male Enhancement", "Weather Control", "Time Theft",
+                "Threat Enforcement", "Hole"
+            ];
+
+            function rand(n) {
+                return Math.floor(Math.random() * n);
+            }
+
+            // First n entries of a Fisher-Yates shuffle of a copy of list
+            function pick(list, n) {
+                var c = list.slice();
+                for (var i = 0; i < n; i++) {
+                    var j = i + rand(c.length - i);
+                    var t = c[i]; c[i] = c[j]; c[j] = t;
+                }
+                return c.slice(0, n);
+            }
+
+            var x = pick(a, 18);
+            var y = pick(b, 3);
+            var out = [];
+            var last = -1;
+
+            for (var g = 0; g < 3; g++) {
+                var p;
+                do {
+                    p = rand(7);
+                } while (last === 6 && p === 0);
+                last = p;
+                for (var k = 0; k < 7; k++) {
+                    out.push(k === p ? y[g] : x.shift());
+                }
+            }
+
+            var ul = document.getElementById("positions");
+            for (var m = 0; m < out.length; m++) {
+                var li = document.createElement("li");
+                li.textContent = out[m];
+                ul.appendChild(li);
+            }
+        })();
+    </script>
+</body>
+</html>
