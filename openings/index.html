@@ -81,6 +81,7 @@
             font-size: clamp(0.85rem, 3.6vw, 1.05rem);
             letter-spacing: 0.04em;
             line-height: 1.5;
+            text-transform: uppercase;
         }
 
         li {
@@ -173,20 +174,21 @@
                 return c.slice(0, n);
             }
 
-            var x = pick(a, 18);
-            var y = pick(b, 3);
+            var n = 6 + rand(7);
+            var x = pick(a, 30 - n);
+            var y = pick(b, n);
+            var slots = [];
+            for (var s = 0; s <= 30 - n; s++) {
+                slots.push(s);
+            }
+            var q = pick(slots, n).sort(function (u, v) { return u - v; });
+            var at = {};
+            for (var r = 0; r < n; r++) {
+                at[q[r] + r] = true;
+            }
             var out = [];
-            var last = -1;
-
-            for (var g = 0; g < 3; g++) {
-                var p;
-                do {
-                    p = rand(7);
-                } while (last === 6 && p === 0);
-                last = p;
-                for (var k = 0; k < 7; k++) {
-                    out.push(k === p ? y[g] : x.shift());
-                }
+            for (var k = 0; k < 30; k++) {
+                out.push(at[k] ? y.shift() : x.shift());
             }
 
             var ul = document.getElementById("positions");
