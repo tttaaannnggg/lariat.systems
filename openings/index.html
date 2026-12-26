@@ -69,11 +69,23 @@
             min-width: 0;
         }
 
+        .banner-link {
+            display: block;
+            margin: 0 0 1.5rem;
+            color: inherit;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .banner-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
         .banner {
             display: block;
             width: 100%;
             height: auto;
-            margin: 0 0 1.5rem;
         }
 
         .type-pending .listing {
@@ -121,10 +133,12 @@
 <body>
     <main>
         <div class="column">
-            <picture>
-                <source srcset="/openings/banner.webp" type="image/webp">
-                <img class="banner" src="/openings/banner.png" width="1500" height="500" alt="LARIAT Systems" fetchpriority="high">
-            </picture>
+            <a class="banner-link" href="/" aria-label="LARIAT Systems home">
+                <picture>
+                    <source srcset="/openings/banner.webp" type="image/webp">
+                    <img class="banner" src="/openings/banner.png" width="1500" height="500" alt="LARIAT Systems" fetchpriority="high">
+                </picture>
+            </a>
             <div class="listing">
                 <h1>OPEN POSITIONS</h1>
                 <ul id="positions"></ul>
