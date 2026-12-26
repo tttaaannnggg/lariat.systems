@@ -62,10 +62,23 @@
             display: flex;
             justify-content: center;
             min-height: 100vh;
-            padding: 12vh 1.5rem;
+            padding: 6vh 1.5rem 12vh;
         }
 
-        .type-pending main {
+        .column {
+            width: 100%;
+            max-width: 750px;
+            min-width: 0;
+        }
+
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0 0 1.5rem;
+        }
+
+        .type-pending .listing {
             visibility: hidden;
         }
 
@@ -74,9 +87,9 @@
         }
 
         .listing {
-            width: fit-content;
-            max-width: 100%;
-            min-width: 0;
+            /* Text starts where the artwork does: the crosshair sits
+               14px in from the left of the 1500px-wide banner */
+            padding-left: calc(100% * 14 / 1500);
         }
 
         h1 {
@@ -84,6 +97,8 @@
             font-size: 0.8rem;
             font-weight: normal;
             letter-spacing: 0.15em;
+            /* Fixed so the font swap does not move the list */
+            line-height: 1;
         }
 
         ul {
@@ -107,19 +122,25 @@
 </head>
 <body>
     <main>
-        <div class="listing">
-            <h1>OPEN POSITIONS</h1>
-            <ul id="positions"></ul>
-            <noscript>
-                <ul>
-                    <li>Accounts Payable</li>
-                    <li>Talent Acquisition</li>
-                    <li>Information Security</li>
-                    <li>Supply Chain</li>
-                    <li>Customer Success</li>
-                    <li>Corporate Strategy</li>
-                </ul>
-            </noscript>
+        <div class="column">
+            <picture>
+                <source srcset="/openings/banner.webp" type="image/webp">
+                <img class="banner" src="/openings/banner.png" width="1500" height="500" alt="LARIAT Systems" fetchpriority="high">
+            </picture>
+            <div class="listing">
+                <h1>OPEN POSITIONS</h1>
+                <ul id="positions"></ul>
+                <noscript>
+                    <ul>
+                        <li>Accounts Payable</li>
+                        <li>Talent Acquisition</li>
+                        <li>Information Security</li>
+                        <li>Supply Chain</li>
+                        <li>Customer Success</li>
+                        <li>Corporate Strategy</li>
+                    </ul>
+                </noscript>
+            </div>
         </div>
     </main>
 
@@ -205,7 +226,8 @@
 
             // Typewriter: heading, then each entry, as one stream
             var CHARS_PER_SECOND = 167;
-            var FONT_WAIT_MS = 1000;
+            // Longest wait for the font and the banner before typing starts
+            var READY_WAIT_MS = 1000;
 
             // Full text stays laid out; typing moves characters from a
             // hidden remainder into a visible prefix, so nothing reflows
@@ -226,7 +248,6 @@
                 items.push({ el: el, text: text, shown: shown, rest: rest.firstChild });
                 chars += text.length;
             }
-            root.classList.remove("type-pending");
 
             var cur = 0;      // index of the item being typed
             var before = 0;   // characters in items before cur
@@ -263,14 +284,31 @@
             function start() {
                 if (!started) {
                     started = true;
+                    // Revealed only now, so the font swap stays unseen
+                    root.classList.remove("type-pending");
                     requestAnimationFrame(frame);
                 }
             }
-            setTimeout(start, FONT_WAIT_MS);
-            if (document.fonts && document.fonts.load) {
-                document.fonts.load('1em "VCR OSD Mono"').then(start, start);
+            setTimeout(start, READY_WAIT_MS);
+
+            // Start once both the font and the banner have settled
+            var waiting = 2;
+            function ready() {
+                if (--waiting === 0) {
+                    start();
+                }
+            }
+            var banner = document.querySelector(".banner");
+            if (banner.complete) {
+                ready();
             } else {
-                start();
+                banner.addEventListener("load", ready);
+                banner.addEventListener("error", ready);
+            }
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load('1em "VCR OSD Mono"').then(ready, ready);
+            } else {
+                ready();
             }
         })();
     </script>
