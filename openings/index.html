@@ -29,6 +29,12 @@
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+    <script>
+        // Hide the listing until the script below has set up typing
+        if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+            document.documentElement.className += " type-pending";
+        }
+    </script>
     <style>
         @font-face {
             font-family: "VCR OSD Mono";
@@ -57,8 +63,14 @@
             justify-content: center;
             min-height: 100vh;
             padding: 12vh 1.5rem;
-            opacity: 0;
-            animation: pageLoadFade 2s ease-in-out forwards;
+        }
+
+        .type-pending main {
+            visibility: hidden;
+        }
+
+        .type-rest {
+            visibility: hidden;
         }
 
         .listing {
@@ -90,18 +102,6 @@
             padding-left: 2ch;
             text-indent: -2ch;
             overflow-wrap: break-word;
-        }
-
-        @keyframes pageLoadFade {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            main {
-                opacity: 1;
-                animation: none;
-            }
         }
     </style>
 </head>
@@ -196,6 +196,81 @@
                 var li = document.createElement("li");
                 li.textContent = out[m];
                 ul.appendChild(li);
+            }
+
+            var root = document.documentElement;
+            if (!root.classList.contains("type-pending")) {
+                return;
+            }
+
+            // Typewriter: heading, then each entry, as one stream
+            var CHARS_PER_SECOND = 250;
+            var FONT_WAIT_MS = 1000;
+
+            // Full text stays laid out; typing moves characters from a
+            // hidden remainder into a visible prefix, so nothing reflows
+            var els = [document.querySelector(".listing h1")].concat(
+                Array.prototype.slice.call(ul.children));
+            var items = [];
+            var chars = 0;
+            for (var k = 0; k < els.length; k++) {
+                var el = els[k];
+                var text = el.textContent;
+                var shown = document.createTextNode("");
+                var rest = document.createElement("span");
+                rest.className = "type-rest";
+                rest.textContent = text;
+                el.textContent = "";
+                el.appendChild(shown);
+                el.appendChild(rest);
+                items.push({ el: el, text: text, shown: shown, rest: rest.firstChild });
+                chars += text.length;
+            }
+            root.classList.remove("type-pending");
+
+            var cur = 0;      // index of the item being typed
+            var before = 0;   // characters in items before cur
+            var count = 0;    // characters of cur already shown
+            var t0 = null;
+
+            function frame(now) {
+                if (t0 === null) {
+                    t0 = now;
+                }
+                var typed = Math.min(chars,
+                    Math.floor((now - t0) * CHARS_PER_SECOND / 1000));
+                while (cur < items.length && typed >= before + items[cur].text.length) {
+                    // Done: back to plain text
+                    items[cur].el.textContent = items[cur].text;
+                    before += items[cur].text.length;
+                    cur++;
+                    count = 0;
+                }
+                if (cur === items.length) {
+                    return;
+                }
+                var it = items[cur];
+                var c = typed - before;
+                if (c !== count) {
+                    it.shown.data = it.text.slice(0, c);
+                    it.rest.data = it.text.slice(c);
+                    count = c;
+                }
+                requestAnimationFrame(frame);
+            }
+
+            var started = false;
+            function start() {
+                if (!started) {
+                    started = true;
+                    requestAnimationFrame(frame);
+                }
+            }
+            setTimeout(start, FONT_WAIT_MS);
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load('1em "VCR OSD Mono"').then(start, start);
+            } else {
+                start();
             }
         })();
     </script>
