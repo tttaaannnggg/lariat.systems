@@ -31,9 +31,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
     <script>
         // Hide the listing until the script below has set up typing
-        if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-            document.documentElement.className += " type-pending";
-        }
+        document.documentElement.className += " type-pending";
     </script>
     <style>
         @font-face {
@@ -67,7 +65,7 @@
 
         .column {
             width: 100%;
-            max-width: 750px;
+            max-width: 480px;
             min-width: 0;
         }
 
@@ -220,10 +218,6 @@
             }
 
             var root = document.documentElement;
-            if (!root.classList.contains("type-pending")) {
-                return;
-            }
-
             // Typewriter: heading, then each entry, as one stream
             var CHARS_PER_SECOND = 167;
             // Longest wait for the font and the banner before typing starts
