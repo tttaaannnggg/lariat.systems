@@ -174,22 +174,22 @@
                 return c.slice(0, n);
             }
 
+            // Case-insensitive code-unit order; independent of locale
+            function cmp(u, v) {
+                var p = u.toLowerCase(), q = v.toLowerCase();
+                if (p !== q) {
+                    return p < q ? -1 : 1;
+                }
+                return u < v ? -1 : u > v ? 1 : 0;
+            }
+
+            var total = 30 + rand(11);
             var n = 6 + rand(7);
-            var x = pick(a, 30 - n);
-            var y = pick(b, n);
-            var slots = [];
-            for (var s = 0; s <= 30 - n; s++) {
-                slots.push(s);
-            }
-            var q = pick(slots, n).sort(function (u, v) { return u - v; });
-            var at = {};
-            for (var r = 0; r < n; r++) {
-                at[q[r] + r] = true;
-            }
-            var out = [];
-            for (var k = 0; k < 30; k++) {
-                out.push(at[k] ? y.shift() : x.shift());
-            }
+            var y, out;
+            do {
+                y = pick(b, n);
+                out = pick(a, total - n).concat(y).sort(cmp);
+            } while (y.indexOf(out[0]) !== -1);
 
             var ul = document.getElementById("positions");
             for (var m = 0; m < out.length; m++) {
