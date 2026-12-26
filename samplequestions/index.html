@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LARIAT</title>
+    <link rel="canonical" href="https://lariat.systems/samplequestions/">
+    <meta name="description" content="Sample questions at lariat.systems">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="lariat.systems">
+    <meta property="og:title" content="Sample questions">
+    <meta property="og:description" content="Sample questions at lariat.systems">
+    <meta property="og:url" content="https://lariat.systems/samplequestions/">
+    <meta property="og:image" content="https://lariat.systems/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="lariat.systems">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sample questions">
+    <meta name="twitter:description" content="Sample questions at lariat.systems">
+    <meta name="twitter:image" content="https://lariat.systems/og-card.jpg">
+    <meta name="twitter:image:alt" content="lariat.systems">
+
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+    <script>
+        // Hide the listing until the script below has set up typing
+        document.documentElement.className += " type-pending";
+    </script>
+    <style>
+        @font-face {
+            font-family: "VCR OSD Mono";
+            src: url("/VCR_OSD_MONO_1.001.woff2") format("woff2"),
+                 url("/VCR_OSD_MONO_1.001.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            margin: 0;
+            font-family: "VCR OSD Mono", "SF Mono", "Menlo", "Consolas", monospace;
+        }
+
+        main {
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 6vh 1.5rem 12vh;
+        }
+
+        .column {
+            width: 100%;
+            max-width: 480px;
+            min-width: 0;
+        }
+
+        .banner-link {
+            display: block;
+            margin: 0 0 1.5rem;
+            color: inherit;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .banner-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .banner {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .type-pending .listing {
+            visibility: hidden;
+        }
+
+        .type-rest {
+            visibility: hidden;
+        }
+
+        .listing {
+            /* Text starts where the artwork does: the crosshair sits
+               14px in from the left of the 1500px-wide banner */
+            padding-left: calc(100% * 14 / 1500);
+        }
+
+        h1 {
+            margin: 0 0 2.5em;
+            font-size: 0.8rem;
+            font-weight: normal;
+            letter-spacing: 0.15em;
+            /* Fixed so the font swap does not move the list */
+            line-height: 1;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: clamp(0.85rem, 3.6vw, 1.05rem);
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        li {
+            margin: 0 0 1.8em;
+            /* Wrapped lines hang under the first word after "1. ":
+               3 characters, each advanced by the letter-spacing too */
+            padding-left: calc(3ch + 3 * 0.04em);
+            text-indent: calc(-3ch - 3 * 0.04em);
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="column">
+            <a class="banner-link" href="/" aria-label="LARIAT Systems home">
+                <picture>
+                    <source srcset="/openings/banner.webp" type="image/webp">
+                    <img class="banner" src="/openings/banner.png" width="1500" height="500" alt="LARIAT Systems" fetchpriority="high">
+                </picture>
+            </a>
+            <div class="listing">
+                <h1>SAMPLE QUESTIONS</h1>
+                <ul id="questions">
+                    <li>1. Have you ever caused or suffered a grievous injury in the workplace? How and why?</li>
+                    <li>2. Explain how you survived previous cullings in your workplace. What did you learn from the process?</li>
+                    <li>3. Describe your biggest challenge in the workplace. How tall were they and how did you overcome them?</li>
+                    <li>4. What lifestyle adjustments have you made to maximize productivity? Describe any medications or surgical procedures in detail.</li>
+                    <li>5. Tell us about a time you experienced an unexplainable phenomenon. Have you ever been possessed or encountered entities from beyond the grave?</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            // Typewriter: heading, then each question, as one stream
+            var CHARS_PER_SECOND = 167;
+            // Longest wait for the font and the banner before typing starts
+            var READY_WAIT_MS = 1000;
+
+            // Full text stays laid out; typing moves characters from a
+            // hidden remainder into a visible prefix, so nothing reflows
+            var els = [document.querySelector(".listing h1")].concat(
+                Array.prototype.slice.call(document.getElementById("questions").children));
+            var items = [];
+            var chars = 0;
+            for (var k = 0; k < els.length; k++) {
+                var el = els[k];
+                var text = el.textContent;
+                var shown = document.createTextNode("");
+                var rest = document.createElement("span");
+                rest.className = "type-rest";
+                rest.textContent = text;
+                el.textContent = "";
+                el.appendChild(shown);
+                el.appendChild(rest);
+                items.push({ el: el, text: text, shown: shown, rest: rest.firstChild });
+                chars += text.length;
+            }
+
+            var cur = 0;      // index of the item being typed
+            var before = 0;   // characters in items before cur
+            var count = 0;    // characters of cur already shown
+            var t0 = null;
+
+            function frame(now) {
+                if (t0 === null) {
+                    t0 = now;
+                }
+                var typed = Math.min(chars,
+                    Math.floor((now - t0) * CHARS_PER_SECOND / 1000));
+                while (cur < items.length && typed >= before + items[cur].text.length) {
+                    // Done: back to plain text
+                    items[cur].el.textContent = items[cur].text;
+                    before += items[cur].text.length;
+                    cur++;
+                    count = 0;
+                }
+                if (cur === items.length) {
+                    return;
+                }
+                var it = items[cur];
+                var c = typed - before;
+                if (c !== count) {
+                    it.shown.data = it.text.slice(0, c);
+                    it.rest.data = it.text.slice(c);
+                    count = c;
+                }
+                requestAnimationFrame(frame);
+            }
+
+            var started = false;
+            function start() {
+                if (!started) {
+                    started = true;
+                    // Revealed only now, so the font swap stays unseen
+                    root.classList.remove("type-pending");
+                    requestAnimationFrame(frame);
+                }
+            }
+            setTimeout(start, READY_WAIT_MS);
+
+            // Start once both the font and the banner have settled
+            var waiting = 2;
+            function ready() {
+                if (--waiting === 0) {
+                    start();
+                }
+            }
+            var banner = document.querySelector(".banner");
+            if (banner.complete) {
+                ready();
+            } else {
+                banner.addEventListener("load", ready);
+                banner.addEventListener("error", ready);
+            }
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load('1em "VCR OSD Mono"').then(ready, ready);
+            } else {
+                ready();
+            }
+        })();
+    </script>
+</body>
+</html>
