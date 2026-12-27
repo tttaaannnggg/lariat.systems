@@ -51,8 +51,9 @@
         /* Center the container on the page */
         .image-container {
             display: flex;
-            justify-content: center; /* Horizontally centers the image */
-            align-items: center;     /* Vertically centers the image */
+            flex-direction: column;  /* Artwork, then the social row beneath it */
+            justify-content: center; /* Vertically centers the pair */
+            align-items: center;     /* Horizontally centers the pair */
             min-height: 100vh;       /* Gives the container height to allow vertical centering */
             width: 100%;             /* Ensures container stretches full width */
         }
@@ -61,7 +62,9 @@
         .hover-wrapper {
             position: relative;
             width: 66.67%;
-            max-width: 750px; /* Limits the desktop size */
+            /* Limits the desktop size, and leaves room for the social row */
+            max-width: min(750px, calc(100vh - 110px));
+            max-width: min(750px, calc(100svh - 110px));
             height: auto;
             opacity: 0;
             animation: pageLoadFade 2s ease-in-out forwards; /* Fade-in on page load */
@@ -194,6 +197,39 @@
             animation: flickerEffect 5s ease-in-out infinite;
         }
 
+        /* ================================================================
+        5. SOCIAL ROW (Sits under the artwork)
+           ================================================================ */
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+            opacity: 0;
+            animation: pageLoadFade 2s ease-in-out forwards; /* In step with the artwork */
+        }
+
+        /* Spacing is padding, so there are no dead gaps between tap targets */
+        .social-row a {
+            display: block;
+            padding: 8px clamp(3px, 0.8vw, 8px);
+        }
+
+        .social-row img {
+            display: block;
+            width: clamp(24px, 7.2vw, 36px);
+            height: auto;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .social-row a[href]:hover img {
+            opacity: 0.6;
+        }
+
+        .social-row a:focus-visible {
+            outline: 1px solid #ffffff;
+        }
+
         /* Target tag <body> and set margin to 0 so the page doesn't scroll */
         body {
             background-color: #000000;
@@ -228,6 +264,19 @@
             </div>
 
         </div>
+
+        <!-- No account yet: add an href and remove aria-disabled when there is one -->
+        <nav class="social-row" aria-label="Social links">
+            <a aria-disabled="true"><img src="/icons/spotify.png" width="100" height="100" alt="Spotify"></a>
+            <a aria-disabled="true"><img src="/icons/apple-music.png" width="100" height="100" alt="Apple Music"></a>
+            <a aria-disabled="true"><img src="/icons/tidal.png" width="100" height="100" alt="Tidal"></a>
+            <a aria-disabled="true"><img src="/icons/amazon-music.png" width="100" height="100" alt="Amazon Music"></a>
+            <a aria-disabled="true"><img src="/icons/youtube.png" width="100" height="100" alt="YouTube"></a>
+            <a href="https://lariatsystems.bandcamp.com/"><img src="/icons/bandcamp.png" width="100" height="100" alt="Bandcamp"></a>
+            <a aria-disabled="true"><img src="/icons/soundcloud.png" width="100" height="100" alt="SoundCloud"></a>
+            <a aria-disabled="true"><img src="/icons/instagram.png" width="100" height="100" alt="Instagram"></a>
+            <a aria-disabled="true"><img src="/icons/email.png" width="96" height="96" alt="Email"></a>
+        </nav>
     </div>
 
     <script>
